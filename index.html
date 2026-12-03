@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CLYRA Mainstore</title></head>
+<body style="background:#111;color:#eee;font-family:sans-serif;text-align:center;padding-top:80px">
+<p>Taking you to CLYRA Mainstore...</p>
+<p><a id="l" style="color:#d4af37" href="http://maps.secondlife.com/secondlife/Winterfell%20Valley/80/94/21">Click here if nothing happens</a></p>
+<script>
+var fb="http://maps.secondlife.com/secondlife/Winterfell%20Valley/80/94/21";
+var sheet="https://docs.google.com/spreadsheets/d/e/2PACX-1vTbs3Hz5EcHhz7SLOVMTEZZfBjGFO6mMlFuW82OO1lkKukjl4qJDuWR49eupFMKEMPrSCi4PdIoTVil/pub?gid=0&single=true&output=csv";
+var done=false;
+function go(u){if(done)return;done=true;document.getElementById("l").href=u;location.replace(u);}
+setTimeout(function(){go(fb);},4000);
+fetch(sheet+"&t="+Date.now()).then(function(r){return r.text();}).then(function(t){
+ var u=t.split(/\r?\n/)[0].replace(/^"|"$/g,"").trim();
+ go(u.indexOf("http")==0?u:fb);
+}).catch(function(){go(fb);});
+</script></body></html>
